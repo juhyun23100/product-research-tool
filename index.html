@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Product Research Tool</title>
+<style>
+body{
+font-family: Arial;
+background:#0f172a;
+color:white;
+padding:30px;
+}
+
+h1{color:#38bdf8;}
+
+.box{
+background:#1e293b;
+padding:20px;
+margin-bottom:25px;
+border-radius:10px;
+}
+
+input,button{
+padding:10px;
+margin:5px;
+border-radius:6px;
+border:none;
+}
+
+button{
+background:#38bdf8;
+cursor:pointer;
+}
+
+.result{
+margin-top:10px;
+font-weight:bold;
+}
+
+li{margin:5px 0;}
+</style>
+</head>
+
+<body>
+
+<h1>🚀 AI 상품 리서치 툴 (Ultimate Version)</h1>
+
+<div class="box">
+<h2>💰 마진 계산기</h2>
+
+판매가<br>
+<input id="price"><br>
+
+상품 원가<br>
+<input id="cost"><br>
+
+배송비<br>
+<input id="ship"><br>
+
+<button onclick="calc()">마진 계산</button>
+
+<div class="result" id="profitResult"></div>
+</div>
+
+<div class="box">
+<h2>📊 상품 경쟁 분석</h2>
+
+가격<br>
+<input id="cprice"><br>
+
+리뷰 수<br>
+<input id="review"><br>
+
+판매자 수<br>
+<input id="seller"><br>
+
+<button onclick="analyze()">상품 분석</button>
+
+<div class="result" id="analysis"></div>
+</div>
+
+<div class="box">
+<h2>🔥 AI 상품 아이디어 생성</h2>
+
+<input id="keyword" placeholder="예: kitchen, car, desk">
+<button onclick="generate()">상품 찾기</button>
+
+<ul id="ideas"></ul>
+</div>
+
+<div class="box">
+<h2>🏆 좋은 상품 기준</h2>
+<ul>
+<li>가격 5,000 ~ 20,000원</li>
+<li>리뷰 100 ~ 500</li>
+<li>판매자 5명 이하</li>
+<li>가벼운 상품</li>
+<li>전자제품 아님</li>
+</ul>
+</div>
+
+<script>
+
+function calc(){
+
+let price = Number(document.getElementById("price").value);
+let cost = Number(document.getElementById("cost").value);
+let ship = Number(document.getElementById("ship").value);
+
+let fee = price * 0.12;
+
+let profit = price - cost - ship - fee;
+
+let margin = (profit/price*100).toFixed(1);
+
+document.getElementById("profitResult").innerText =
+"예상 수익: "+profit+"원 / 마진율 "+margin+"%";
+
+}
+
+function analyze(){
+
+let price = Number(document.getElementById("cprice").value);
+let review = Number(document.getElementById("review").value);
+let seller = Number(document.getElementById("seller").value);
+
+let result="";
+
+if(review>100 && review<500){
+result+="✔ 수요 있음\n";
+}
+
+if(seller<=5){
+result+="✔ 경쟁 적음\n";
+}
+
+if(price>=5000 && price<=20000){
+result+="✔ 판매하기 좋은 가격\n";
+}
+
+if(result===""){
+result="⚠ 경쟁 높음";
+}
+
+document.getElementById("analysis").innerText=result;
+
+}
+
+function generate(){
+
+let keyword=document.getElementById("keyword").value;
+
+let data={
+kitchen:[
+"싱크대 배수구 필터",
+"실리콘 냄비 받침",
+"접이식 깔때기",
+"수세미 거치대",
+"양념통 정리 트레이"
+],
+
+car:[
+"자동차 틈새 수납함",
+"차량용 쓰레기통",
+"차량 먼지 브러쉬",
+"차량 컵홀더 확장기",
+"핸드폰 거치대"
+],
+
+desk:[
+"케이블 정리 클립",
+"미니 책상 쓰레기통",
+"서랍 정리함",
+"모니터 받침대",
+"책상 케이블 박스"
+]
+
+};
+
+let list=document.getElementById("ideas");
+
+list.innerHTML="";
+
+if(data[keyword]){
+
+data[keyword].forEach(p=>{
+let li=document.createElement("li");
+li.innerText=p;
+list.appendChild(li);
+});
+
+}else{
+
+list.innerHTML="<li>추천 없음 (kitchen / car / desk 입력)</li>";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
